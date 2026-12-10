@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محمد أبو جزر — Mohammed Abu Jazar</title>
+<meta name="description" content="Small free tools by Mohammed Abu Jazar. أدوات صغيرة ومجانية من محمد أبو جزر.">
+<meta name="theme-color" content="#F2F5F9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#projects" data-t="skip"></a>
+<header class="nav wrap">
+  <a class="brand" href="#top"><span class="mono" data-t="mono"></span><span data-t="brand"></span></a>
+  <nav>
+    <a class="navlink" href="#projects" data-t="navProj"></a>
+    <button class="pill" id="lang" type="button"></button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <div class="ht">
+      <span class="tag"><i></i><span data-t="tag"></span></span>
+      <h1><span data-t="h1a"></span><em data-t="h1b"></em></h1>
+      <p class="sub" data-t="sub"></p>
+      <div class="ctas">
+        <a class="btn primary" href="#projects" data-t="cta1"></a>
+        <a class="btn" href="#" data-gh target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <span class="latest"><i></i><span id="latest"></span></span>
+    </div>
+    <div class="hv" aria-hidden="true">
+      <div class="win" id="win"></div>
+      <div class="hphone" id="hphone"></div>
+    </div>
+  </section>
+
+  <section class="wrap sec" id="projects">
+    <h2 data-t="projects"></h2>
+    <article class="card">
+      <div class="info">
+        <svg class="logo" width="64" height="64" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#0C1412"/><circle cx="54" cy="54" r="30" fill="none" stroke="#4FE3A1" stroke-width="9"/><path d="M32 76L76 32" stroke="#0C1412" stroke-width="20" stroke-linecap="round"/><path d="M32 76L76 32" stroke="#FF6A4D" stroke-width="9" stroke-linecap="round"/></svg>
+        <h3 data-t="qat"></h3>
+        <p class="tagline" data-t="tagline"></p>
+        <p class="detail" data-t="detail"></p>
+        <ul class="chips" id="chips"></ul>
+        <div class="dls">
+          <a class="dl primary" id="dlA" href="#"><b data-t="dl1"></b><small id="dlAs"></small></a>
+          <a class="dl" id="dlW" href="#"><b data-t="dl2"></b><small id="dlWs"></small></a>
+        </div>
+        <p class="upd"><i></i><span id="upd" data-t="upd"></span></p>
+      </div>
+      <div class="phones" id="phones" aria-hidden="true"></div>
+    </article>
+  </section>
+</main>
+
+<footer class="foot wrap">
+  <span data-t="foot"></span>
+  <a href="#" data-gh target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="i18n.js"></script>
+<script src="mocks.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

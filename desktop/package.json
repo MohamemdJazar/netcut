@@ -1,0 +1,51 @@
+{
+  "name": "qat-desktop",
+  "productName": "Qat",
+  "version": "1.0.0",
+  "description": "Cut the internet for any program on Windows (Windows Firewall rules)",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "electron tools/make-icon.js",
+    "pack": "node tools/pack.js",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "build": {
+    "appId": "app.qat.desktop",
+    "productName": "Qat",
+    "files": [
+      "src/**",
+      "assets/**",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "requireAdministrator",
+      "artifactName": "Qat-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": true
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "MohamemdJazar",
+      "repo": "qat"
+    }
+  }
+}
