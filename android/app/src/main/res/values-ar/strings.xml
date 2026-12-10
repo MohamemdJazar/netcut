@@ -80,6 +80,9 @@
     <string name="wifi_short">واي فاي</string>
     <string name="data_short">بيانات</string>
     <string name="uninstall">إلغاء التثبيت</string>
+    <string name="update_available">إصدار جديد متوفر: %1$s</string>
+    <string name="update_get">تحميل</string>
+    <string name="update_later">لاحقًا</string>
     <string name="onb_title">اقطع الإنترنت عن أي تطبيق</string>
     <string name="onb_sub">اختر التطبيقات التي تريد منعها من الشبكة، واترك الباقي يعمل. لا يحتاج إلى صلاحيات روت.</string>
     <string name="onb_f1">تحكّم لكل تطبيق</string>

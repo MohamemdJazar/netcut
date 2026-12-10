@@ -80,6 +80,9 @@
     <string name="wifi_short">Wi-Fi</string>
     <string name="data_short">Data</string>
     <string name="uninstall">Uninstall</string>
+    <string name="update_available">New version available: %1$s</string>
+    <string name="update_get">Download</string>
+    <string name="update_later">Later</string>
     <string name="onb_title">Cut the internet for any app</string>
     <string name="onb_sub">Pick the apps you want off the network and let the rest run. No root needed.</string>
     <string name="onb_f1">Control per app</string>

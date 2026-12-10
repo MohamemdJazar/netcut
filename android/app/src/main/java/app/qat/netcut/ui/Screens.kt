@@ -145,6 +145,18 @@ fun HomeScreen(vm: MainVM) {
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item { Brand() }
+        vm.update?.let { up ->
+            item {
+                Row(
+                    Modifier.fillMaxWidth().card().background(c.s2).padding(start = 14.dp, top = 6.dp, end = 6.dp, bottom = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Text(stringResource(R.string.update_available, up.version), color = c.tx, fontSize = 13.5.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
+                    TextButton(onClick = { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(up.url))) }) { Text(stringResource(R.string.update_get), color = c.mint, fontWeight = FontWeight.SemiBold) }
+                    TextButton(onClick = { vm.dismissUpdate() }) { Text(stringResource(R.string.update_later), color = c.mu) }
+                }
+            }
+        }
         if (needsVpn) item {
             Row(
                 Modifier.fillMaxWidth().card().background(c.coralBg).padding(14.dp),

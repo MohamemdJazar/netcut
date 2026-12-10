@@ -14,6 +14,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import app.qat.netcut.data.Schedule
 import app.qat.netcut.data.Store
+import app.qat.netcut.data.UpdateChecker
+import app.qat.netcut.data.UpdateInfo
 import app.qat.netcut.vpn.Engine
 import app.qat.netcut.vpn.UsageAccess
 import kotlinx.coroutines.Dispatchers
@@ -43,9 +45,12 @@ class MainVM(private val app: Application) : AndroidViewModel(app) {
     var onboarded by mutableStateOf(store.onboarded)
     var usageGranted by mutableStateOf(false)
     var usage by mutableStateOf<UsageData?>(null)
+    var update by mutableStateOf<UpdateInfo?>(null)
+    private var lastUpdateCheck = 0L
 
     init {
         viewModelScope.launch(Dispatchers.IO) { apps = loadApps(); usageGranted = UsageAccess.granted(app); if (usageGranted) usage = runCatching { UsageLoader.load(app, apps) }.getOrNull() }
+        checkUpdate()
         refreshVpn()
         Engine.sync(app)
     }
@@ -86,7 +91,18 @@ class MainVM(private val app: Application) : AndroidViewModel(app) {
     }
 
     /** Called when the app returns to the front: usage permission may have changed. */
+    /** Looks for a newer GitHub release, at most once every 6 hours. Silent when offline. */
+    private fun checkUpdate() {
+        val now = System.currentTimeMillis()
+        if (now - lastUpdateCheck < 6 * 3600_000L) return
+        lastUpdateCheck = now
+        viewModelScope.launch(Dispatchers.IO) { update = UpdateChecker.check(app) }
+    }
+
+    fun dismissUpdate() { update = null }
+
     fun onResume() {
+        checkUpdate()
         refreshVpn()
         usageGranted = UsageAccess.granted(app)
         if (apps.isNotEmpty()) viewModelScope.launch(Dispatchers.IO) { apps = loadApps() }
