@@ -9,7 +9,7 @@ import java.net.URL
 data class UpdateInfo(val version: String, val url: String)
 
 object UpdateChecker {
-    private const val REPO = "MohamemdJazar/qat"
+    private const val REPO = "MohamemdJazar/netcut"
 
     /** Returns the newest release if it is newer than this install; null when up to date or offline. */
     fun check(ctx: Context): UpdateInfo? = runCatching {

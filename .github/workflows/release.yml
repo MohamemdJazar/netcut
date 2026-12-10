@@ -31,9 +31,9 @@ jobs:
         working-directory: android
         run: gradle assembleRelease -PappVersion=${GITHUB_REF_NAME#v} -PappCode=${{ github.run_number }} --console=plain
       - name: Name the file
-        run: cp android/app/build/outputs/apk/release/*.apk "Qat-${GITHUB_REF_NAME}.apk"
+        run: cp android/app/build/outputs/apk/release/*.apk "NetCut-${GITHUB_REF_NAME}.apk"
       - uses: actions/upload-artifact@v4
-        with: { name: android, path: Qat-*.apk }
+        with: { name: android, path: NetCut-*.apk }
   windows:
     runs-on: windows-latest
     steps:
@@ -51,8 +51,8 @@ jobs:
         with:
           name: windows
           path: |
-            desktop/dist/Qat-Setup-*.exe
-            desktop/dist/Qat-Setup-*.exe.blockmap
+            desktop/dist/NetCut-Setup-*.exe
+            desktop/dist/NetCut-Setup-*.exe.blockmap
             desktop/dist/latest.yml
   publish:
     needs: [android, windows]

@@ -37,7 +37,7 @@ function createWindow() {
   const icon = path.join(__dirname, '..', 'assets', 'icon.png');
   win = new BrowserWindow({
     width: 1120, height: 740, minWidth: 880, minHeight: 600,
-    backgroundColor: '#0C1412', title: 'Qat', icon, autoHideMenuBar: true,
+    backgroundColor: '#0C1412', title: 'NetCut', icon, autoHideMenuBar: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false },
   });
   win.removeMenu();

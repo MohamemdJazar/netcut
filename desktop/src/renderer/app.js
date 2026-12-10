@@ -36,11 +36,11 @@ function applyEnv() {
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   document.documentElement.lang = S.lang;
   document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
-  document.title = S.lang === 'ar' ? 'قطع' : 'Qat';
+  document.title = S.lang === 'ar' ? 'قطع نت' : 'NetCut';
 }
 
 function renderChrome() {
-  $('#brand').innerHTML = LOGO + `<span>${S.lang === 'ar' ? 'قطع' : 'Qat'}</span>`;
+  $('#brand').innerHTML = LOGO + `<span>${S.lang === 'ar' ? 'قطع نت' : 'NetCut'}</span>`;
   $('#nav').innerHTML = ['apps', 'schedules', 'usage', 'settings'].map((v) =>
     `<button data-view="${v}" ${S.view === v ? 'aria-current="page"' : ''}>${ICON[v]}<span>${t(v)}</span></button>`).join('');
   $('#langSeg').innerHTML = `<button data-lang="ar" aria-pressed="${S.lang === 'ar'}">عربي</button><button data-lang="en" aria-pressed="${S.lang === 'en'}">English</button>`;

@@ -2,7 +2,7 @@
 /* ---- One setting to change: your GitHub repository, as "owner/name". ----
    While it is empty, the download buttons say "Soon". Once set, the page reads the newest
    GitHub Release by itself: version number, file sizes and download links update with every release. */
-const REPO = 'MohamemdJazar/qat';
+const REPO = 'MohamemdJazar/netcut';
 
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem('lang') || (navigator.language.startsWith('en') ? 'en' : 'ar');

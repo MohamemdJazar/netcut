@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Qat</string>
+    <string name="app_name">NetCut</string>
     <string name="tab_apps">Apps</string>
     <string name="tab_schedules">Schedules</string>
     <string name="tab_settings">Settings</string>
@@ -24,7 +24,7 @@
     <string name="confirm_body">All apps on your phone will lose internet until you restore them.</string>
     <string name="confirm_yes">Cut all</string>
     <string name="cancel">Cancel</string>
-    <string name="vpn_needed">Allow the local VPN so Qat can block apps.</string>
+    <string name="vpn_needed">Allow the local VPN so NetCut can block apps.</string>
     <string name="vpn_allow">Allow</string>
     <string name="back">Back</string>
     <string name="detail_on">Online</string>
@@ -62,14 +62,14 @@
     <string name="active">Active</string>
     <string name="idle">Idle</string>
     <string name="version">Version</string>
-    <string name="notif_text">Qat is protecting your apps</string>
+    <string name="notif_text">NetCut is protecting your apps</string>
     <string name="search">Search apps</string>
     <string name="tab_usage">Usage</string>
     <string name="usage_title">Usage</string>
     <string name="usage_period">Last 7 days</string>
     <string name="top_apps">Top consumers</string>
     <string name="usage_perm_title">Usage access needed</string>
-    <string name="usage_perm_body">Allow usage access so Qat can show how much each app uses and tell which app is open.</string>
+    <string name="usage_perm_body">Allow usage access so NetCut can show how much each app uses and tell which app is open.</string>
     <string name="usage_perm_btn">Allow access</string>
     <string name="usage_empty">No usage data yet</string>
     <string name="rules">More rules</string>

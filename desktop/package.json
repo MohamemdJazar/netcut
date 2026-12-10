@@ -1,6 +1,6 @@
 {
   "name": "qat-desktop",
-  "productName": "Qat",
+  "productName": "NetCut",
   "version": "1.0.0",
   "description": "Cut the internet for any program on Windows (Windows Firewall rules)",
   "main": "src/main.js",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "app.qat.desktop",
-    "productName": "Qat",
+    "productName": "NetCut",
     "files": [
       "src/**",
       "assets/**",
@@ -35,7 +35,7 @@
       ],
       "icon": "assets/icon.ico",
       "requestedExecutionLevel": "requireAdministrator",
-      "artifactName": "Qat-Setup-${version}.${ext}"
+      "artifactName": "NetCut-Setup-${version}.${ext}"
     },
     "nsis": {
       "oneClick": false,

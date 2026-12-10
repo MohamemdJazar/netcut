@@ -16,6 +16,9 @@
   window.renderMocks = (t) => {
     document.getElementById('win').innerHTML = win(t);
     document.getElementById('hphone').innerHTML = apps(t);
+    document.getElementById('s1').innerHTML = apps(t);
+    document.getElementById('s2').innerHTML = sched(t);
+    document.getElementById('s3').innerHTML = usage(t);
     document.getElementById('phones').innerHTML = [apps(t), sched(t), usage(t)].map((p) => `<div class="ph">${p}</div>`).join('');
   };
 })();

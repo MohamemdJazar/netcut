@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">قطع</string>
+    <string name="app_name">قطع نت</string>
     <string name="tab_apps">التطبيقات</string>
     <string name="tab_schedules">الجداول</string>
     <string name="tab_settings">الإعدادات</string>
