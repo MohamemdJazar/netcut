@@ -30,14 +30,19 @@
   const sgym = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-t s-t">' + t.sjGym + '</div><div class="m-days">' + [1,1,0,1,0,0,0].map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</div><div class="s-hero"><b>' + t.sjStartW + '</b><small>٤ · ٣٥</small></div>' + [t.sjW1, t.sjW2, t.sjW3].map((n, i) => '<div class="s-ex"><b>' + n + '</b><small>' + (i === 0 ? '٣×١٠ · ٤٠' : '٣×١٢') + '</small></div>').join('') + '</div>';
   const slock = (t) => '<div class="phone sj s-lk">' + slogo(54) + '<div class="m-t s-t">' + t.sjName + '</div><div class="m-mu">' + t.sjLock + '</div><div class="s-fp"></div><div class="s-btn">' + t.sjUnlock + '</div></div>';
 
+  const stile = (n, c) => '<div class="s-tile"><i style="background:' + c + '"></i><b>' + n + '</b></div>';
+  const shome = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-mu s-t">' + t.sjHi + '</div><div class="s-sum"><div><b>٣</b><small>' + t.sjSoon + '</small></div><div><b>٢</b><small>' + t.sjStartW + '</small></div></div><div class="s-next"><small>' + t.sjNext + '</small><b>' + t.sjR1 + '</b><small>٢ · ٤:٣٠</small></div><div class="s-tiles">' + stile(t.sjTl, '#7D1F48') + stile(t.sjMoney, '#2F8F6B') + stile(t.sjGym, '#2F7DD1') + stile(t.sjHealth, '#C0392B') + '</div></div>';
+  const stx = (n, v, pos) => '<div class="s-row"><b>' + n + '</b><span class="s-amt' + (pos ? ' pos' : '') + '">' + v + '</span></div>';
+  const smoney = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-t s-t">' + t.sjMoney + '</div><div class="m-mu">' + t.sjBal + '</div><div class="m-big">٤٬٢٥٠</div><div class="s-sum"><div><b class="s-gr">٦٬٠٠٠</b><small>' + t.sjIn + '</small></div><div><b class="s-red">١٬٧٥٠</b><small>' + t.sjOut + '</small></div></div><div class="m-chart s-ch">' + [18, 30, 22, 40, 25, 48, 28].map((x) => '<i style="height:' + x + 'px"></i>').join('') + '</div>' + stx(t.sjT2, '+٦٬٠٠٠', 1) + stx(t.sjT3, '−١٬٢٠٠') + stx(t.sjT1, '−٣٢٠') + '</div>';
+
   window.renderMocks = (t) => {
     document.getElementById('vdphones').innerHTML = [vhome(t), vq(t), vdls(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
-    document.getElementById('sjphones').innerHTML = [slock(t), stl(t), sgym(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
+    document.getElementById('sjphones').innerHTML = [shome(t), stl(t), smoney(t), sgym(t), slock(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
+    const ph3 = (a) => a.map((p) => '<div class="ph">' + p + '</div>').join('');
+    document.getElementById('hs1').innerHTML = ph3([vhome(t), vq(t), vdls(t)]);
+    document.getElementById('hs2').innerHTML = ph3([shome(t), stl(t), smoney(t)]);
     document.getElementById('win').innerHTML = win(t);
     document.getElementById('hphone').innerHTML = apps(t);
-    document.getElementById('s1').innerHTML = apps(t);
-    document.getElementById('s2').innerHTML = sched(t);
-    document.getElementById('s3').innerHTML = usage(t);
     document.getElementById('phones').innerHTML = [apps(t), sched(t), usage(t)].map((p) => `<div class="ph">${p}</div>`).join('');
   };
 })();

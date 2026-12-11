@@ -9,6 +9,17 @@ const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem('lang') || (navigator.language.startsWith('en') ? 'en' : 'ar');
 let release = null; // { tag, apk, exe }
 let release2 = null;
+let slide = 0, timer = null;
+function show(k) {
+  slide = k;
+  document.querySelectorAll('.hs').forEach((e, i) => e.classList.toggle('on', i === k));
+  document.querySelectorAll('#hdots button').forEach((b, i) => b.classList.toggle('on', i === k));
+}
+function play() {
+  clearInterval(timer);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  timer = setInterval(() => show((slide + 1) % 3), 4500);
+}
 
 const fmt = (b) => (b / 1048576).toFixed(1) + ' MB';
 
@@ -22,6 +33,7 @@ function paint() {
   $('#chips').innerHTML = t.chips.map((c) => `<li>${c}</li>`).join('');
   document.querySelectorAll('[data-gh]').forEach((a) => { a.href = REPO ? `https://github.com/${REPO}` : '#'; });
   renderMocks(t);
+  $('#hdots').innerHTML = [t.qat, t.vdName, t.sjName].map((n, k) => '<button type="button" data-k="' + k + '" class="' + (k === slide ? 'on' : '') + '">' + n + '</button>').join('');
   $('#sjchips').innerHTML = t.sjChips.map((c) => '<li>' + c + '</li>').join('');
   $('#vdchips').innerHTML = t.vdChips.map((c) => '<li>' + c + '</li>').join('');
   document.querySelectorAll('[data-gh2]').forEach((x) => { x.href = 'https://github.com/' + REPO2; });
@@ -75,6 +87,10 @@ async function loadRelease2() {
 }
 
 $('#lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); paint(); });
+$('#hdots').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { show(+b.dataset.k); play(); } });
+document.querySelector('.hv').addEventListener('mouseenter', () => clearInterval(timer));
+document.querySelector('.hv').addEventListener('mouseleave', play);
 paint();
+play();
 loadRelease();
 loadRelease2();
