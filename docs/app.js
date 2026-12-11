@@ -22,6 +22,7 @@ function paint() {
   $('#chips').innerHTML = t.chips.map((c) => `<li>${c}</li>`).join('');
   document.querySelectorAll('[data-gh]').forEach((a) => { a.href = REPO ? `https://github.com/${REPO}` : '#'; });
   renderMocks(t);
+  $('#sjchips').innerHTML = t.sjChips.map((c) => '<li>' + c + '</li>').join('');
   $('#vdchips').innerHTML = t.vdChips.map((c) => '<li>' + c + '</li>').join('');
   document.querySelectorAll('[data-gh2]').forEach((x) => { x.href = 'https://github.com/' + REPO2; });
   {
@@ -76,3 +77,4 @@ async function loadRelease2() {
 $('#lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); paint(); });
 paint();
 loadRelease();
+loadRelease2();

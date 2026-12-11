@@ -21,8 +21,18 @@
   const vjob = (t, pct) => '<div class="m-card v-job"><b class="v-r">' + t.vVidTitle + '</b>' + (pct ? '<div class="v-bar"><i style="width:' + pct + '%"></i></div><div class="m-mu v-r">' + t.vRun + ' · ' + pct + '%</div>' : '<div class="v-ok">' + t.vDone + '</div><div class="v-acts"><i class="p">' + t.vOpen + '</i><i>' + t.vDel + '</i></div>') + '</div>';
   const vdls = (t) => '<div class="phone dk"><div class="m-h v-h">' + vlogo(22) + t.vdName + '</div>' + vjob(t, 62) + vjob(t, 0) + vnav(t, 1) + '</div>';
 
+
+  // ---- Sijill (burgundy, light) ----
+  const slogo = (z) => '<svg width="'+z+'" height="'+z+'" viewBox="0 0 108 108" aria-hidden="true"><rect width="108" height="108" rx="26" fill="#7D1F48"/><rect x="30" y="26" width="48" height="56" rx="8" fill="none" stroke="#fff" stroke-width="7"/><path d="M42 46h24M42 60h16" stroke="#fff" stroke-width="7" stroke-linecap="round"/></svg>';
+  const sh = (t) => '<div class="m-h">' + slogo(22) + t.sjName + '</div>';
+  const sRow = (d, name, tag, col) => '<div class="s-row"><i class="s-d">' + d + '</i><span class="s-dot" style="background:' + col + '"></span><b>' + name + '</b><small>' + tag + '</small></div>';
+  const stl = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-t s-t">' + t.sjTl + '</div><div class="s-sum"><div><b>٣</b><small>' + t.sjSoon + '</small></div><div><b class="s-red">١</b><small>' + t.sjLate + '</small></div></div>' + sRow('٣', t.sjR2, t.sjLate, '#C0392B') + '<div class="s-today"><span>' + t.sjToday + '</span></div>' + sRow('٥', t.sjR1, '٢', '#2F7DD1') + sRow('٩', t.sjR3, '٦٠', '#B7791F') + sRow('١٤', t.sjR4, '١١', '#2F8F6B') + '</div>';
+  const sgym = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-t s-t">' + t.sjGym + '</div><div class="m-days">' + [1,1,0,1,0,0,0].map((x) => '<i class="' + (x ? 'on' : '') + '"></i>').join('') + '</div><div class="s-hero"><b>' + t.sjStartW + '</b><small>٤ · ٣٥</small></div>' + [t.sjW1, t.sjW2, t.sjW3].map((n, i) => '<div class="s-ex"><b>' + n + '</b><small>' + (i === 0 ? '٣×١٠ · ٤٠' : '٣×١٢') + '</small></div>').join('') + '</div>';
+  const slock = (t) => '<div class="phone sj s-lk">' + slogo(54) + '<div class="m-t s-t">' + t.sjName + '</div><div class="m-mu">' + t.sjLock + '</div><div class="s-fp"></div><div class="s-btn">' + t.sjUnlock + '</div></div>';
+
   window.renderMocks = (t) => {
     document.getElementById('vdphones').innerHTML = [vhome(t), vq(t), vdls(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
+    document.getElementById('sjphones').innerHTML = [slock(t), stl(t), sgym(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
     document.getElementById('win').innerHTML = win(t);
     document.getElementById('hphone').innerHTML = apps(t);
     document.getElementById('s1').innerHTML = apps(t);
