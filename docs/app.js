@@ -3,10 +3,12 @@
    While it is empty, the download buttons say "Soon". Once set, the page reads the newest
    GitHub Release by itself: version number, file sizes and download links update with every release. */
 const REPO = 'MohamemdJazar/netcut';
+const REPO2 = 'MohamemdJazar/video-downloader'; // second project: its release is read the same way
 
 const $ = (s) => document.querySelector(s);
 let lang = localStorage.getItem('lang') || (navigator.language.startsWith('en') ? 'en' : 'ar');
 let release = null; // { tag, apk, exe }
+let release2 = null;
 
 const fmt = (b) => (b / 1048576).toFixed(1) + ' MB';
 
@@ -20,6 +22,16 @@ function paint() {
   $('#chips').innerHTML = t.chips.map((c) => `<li>${c}</li>`).join('');
   document.querySelectorAll('[data-gh]').forEach((a) => { a.href = REPO ? `https://github.com/${REPO}` : '#'; });
   renderMocks(t);
+  $('#vdchips').innerHTML = t.vdChips.map((c) => '<li>' + c + '</li>').join('');
+  document.querySelectorAll('[data-gh2]').forEach((x) => { x.href = 'https://github.com/' + REPO2; });
+  {
+    const set2 = (el, small, asset, name) => {
+      if (asset) { el.href = asset.browser_download_url; el.removeAttribute('aria-disabled'); small.textContent = name + ' · ' + fmt(asset.size); }
+      else { el.href = '#'; el.setAttribute('aria-disabled', 'true'); small.textContent = t.unavailable; }
+    };
+    set2($('#vdA'), $('#vdAs'), release2 && release2.apk, 'APK');
+    set2($('#vdW'), $('#vdWs'), release2 && release2.exe, 'Setup .exe');
+  }
 
   const v = release ? release.tag : '1.0.0';
   $('#latest').textContent = t.latest.replace('{v}', v);
@@ -49,6 +61,16 @@ async function loadRelease() {
     paint();
     localStorage.setItem('seen', release.tag);
   } catch (e) { /* offline: keep the static page */ }
+}
+
+async function loadRelease2() {
+  try {
+    const r = await fetch(`https://api.github.com/repos/${REPO2}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) return; // repository still private or no release yet: buttons keep saying Soon
+    const j = await r.json(); const x = j.assets || [];
+    release2 = { apk: x.find((f) => /\.apk$/i.test(f.name)), exe: x.find((f) => /setup.*\.exe$/i.test(f.name)) || x.find((f) => /\.exe$/i.test(f.name)) };
+    paint();
+  } catch (e) { /* offline */ }
 }
 
 $('#lang').addEventListener('click', () => { lang = lang === 'ar' ? 'en' : 'ar'; localStorage.setItem('lang', lang); paint(); });
