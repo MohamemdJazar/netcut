@@ -50,15 +50,15 @@ h1 em{font-style:normal;color:var(--ac)}
 .latest i{background:var(--warm)}
 
 .hv{position:relative;width:720px;height:580px;flex:none}
-.hs{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.hs{position:absolute;inset:0 0 56px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .hs.on{opacity:1;visibility:visible}
 .hs.ph3{display:flex;align-items:center;justify-content:center;gap:16px;padding-bottom:40px}
-.hdots{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.hdots{z-index:3;position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
 .hdots button{height:34px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--mu);font:500 13px var(--body);cursor:pointer;transition:background .2s,color .2s}
 .hdots button.on{background:var(--tx);border-color:var(--tx);color:#fff}
-.win{position:absolute;top:40px;inset-inline-start:0}
-.hphone{position:absolute;top:110px;inset-inline-end:0;zoom:1.1;z-index:2}
-.hphone2{position:absolute;top:190px;inset-inline-end:170px;zoom:1.05;z-index:1}
+.win{position:absolute;top:10px;inset-inline-start:0}
+.hphone{position:absolute;top:20px;inset-inline-end:0;zoom:1.05;z-index:2}
+.hphone2{position:absolute;top:80px;inset-inline-end:170px;z-index:1}
 .w.dk{--m-bg:#0F0B1E;--m-s1:#1A1433;--m-s2:#241B45;--m-line:#2F2557;--m-tx:#fff;--m-mu:#B7A9DD;--m-mint:#C4B5FD}
 .w.sj{--m-bg:#FFFFFF;--m-s1:#FAF3F6;--m-s2:#F1E2EA;--m-line:#E7D3DD;--m-tx:#221C1F;--m-mu:#7A6A72;--m-mint:#7D1F48}
 
@@ -212,8 +212,7 @@ h1 em{font-style:normal;color:var(--ac)}
 .s-fp{width:64px;height:64px;border-radius:50%;border:3px solid #7D1F48;margin-top:14px;box-shadow:inset 0 0 0 8px var(--m-s2)}
 .s-btn{background:#7D1F48;color:#fff;border-radius:12px;padding:9px 22px;font-weight:600}
 
-.sjc{flex-direction:column;align-items:stretch;gap:40px}
-.sjc .phones{justify-content:center;flex-wrap:wrap}
+.sjc .phones{gap:16px}.sjc .phones .ph{zoom:.75}
 .s-next{background:var(--m-s1);border:1px solid var(--m-line);border-radius:12px;padding:9px;margin-bottom:8px}
 .s-next small{display:block;font-size:10px;color:var(--m-mu)}.s-next b{display:block;font:600 13px var(--head)}
 .s-tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}

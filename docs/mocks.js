@@ -42,7 +42,7 @@
 
   window.renderMocks = (t) => {
     document.getElementById('vdphones').innerHTML = [vhome(t), vq(t), vdls(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
-    document.getElementById('sjphones').innerHTML = [shome(t), stl(t), smoney(t), sgym(t), slock(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
+    document.getElementById('sjphones').innerHTML = [shome(t), stl(t), smoney(t), sgym(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
     document.getElementById('hs1').innerHTML = '<div class="win">' + vwin(t) + '</div><div class="hphone2">' + vq(t) + '</div><div class="hphone">' + vhome(t) + '</div>';
     document.getElementById('hs2').innerHTML = '<div class="win">' + swin(t) + '</div><div class="hphone2">' + smoney(t) + '</div><div class="hphone">' + shome(t) + '</div>';
     document.getElementById('hphone2').innerHTML = sched(t);
