@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
-  "url": "https://github.com/MohamemdJazar/sijill/releases/tag/v0.3.0",
-  "notes": "Google Drive sync, update notice"
+  "version": "0.3.1",
+  "url": "https://github.com/MohamemdJazar/sijill/releases/tag/v0.3.1",
+  "notes": "Shows the error code when sync fails"
 }
