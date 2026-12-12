@@ -1,5 +1,5 @@
 {
-  "version": "0.3.1",
-  "url": "https://github.com/MohamemdJazar/sijill/releases/tag/v0.3.1",
-  "notes": "Shows the error code when sync fails"
+  "version": "0.3.2",
+  "url": "https://github.com/MohamemdJazar/sijill/releases/tag/v0.3.2",
+  "notes": "Clearer sign-in errors for Drive sync"
 }
