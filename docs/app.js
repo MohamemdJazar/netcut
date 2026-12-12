@@ -18,7 +18,7 @@ function show(k) {
 function play() {
   clearInterval(timer);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  timer = setInterval(() => show((slide + 1) % 3), 4500);
+  timer = setInterval(() => show((slide + 1) % 3), 3000);
 }
 
 const fmt = (b) => (b / 1048576).toFixed(1) + ' MB';

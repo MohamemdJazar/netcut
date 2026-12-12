@@ -35,12 +35,17 @@
   const stx = (n, v, pos) => '<div class="s-row"><b>' + n + '</b><span class="s-amt' + (pos ? ' pos' : '') + '">' + v + '</span></div>';
   const smoney = (t) => '<div class="phone sj">' + sh(t) + '<div class="m-t s-t">' + t.sjMoney + '</div><div class="m-mu">' + t.sjBal + '</div><div class="m-big">٤٬٢٥٠</div><div class="s-sum"><div><b class="s-gr">٦٬٠٠٠</b><small>' + t.sjIn + '</small></div><div><b class="s-red">١٬٧٥٠</b><small>' + t.sjOut + '</small></div></div><div class="m-chart s-ch">' + [18, 30, 22, 40, 25, 48, 28].map((x) => '<i style="height:' + x + 'px"></i>').join('') + '</div>' + stx(t.sjT2, '+٦٬٠٠٠', 1) + stx(t.sjT3, '−١٬٢٠٠') + stx(t.sjT1, '−٣٢٠') + '</div>';
 
+  const wnav = (items, on) => items.map((n, i) => '<div class="w-nav' + (i === on ? ' on' : '') + '">' + n + '</div>').join('');
+  const wframe = (cls, side, main) => '<div class="w ' + cls + '"><div class="w-top"><i></i><i></i><i></i></div><div class="w-body"><div class="w-side">' + side + '</div><div class="w-main">' + main + '</div></div></div>';
+  const vwin = (t) => wframe('dk', '<div class="m-h">' + vlogo(22) + t.vdName + '</div>' + wnav([t.vHome, t.vDls, t.vSet], 0), '<div class="m-t">' + t.vPaste + '</div><div class="v-in"><span>https://…</span><i>' + t.vPasteBtn + '</i></div><div class="v-btn">' + t.vGo + '</div>' + vjob(t, 62) + vjob(t, 0));
+  const swin = (t) => wframe('sj', '<div class="m-h">' + slogo(22) + t.sjName + '</div>' + wnav([t.sjToday, t.sjTl, t.sjMoney, t.sjGym], 1), '<div class="m-t">' + t.sjTl + '</div><div class="s-sum"><div><b>٣</b><small>' + t.sjSoon + '</small></div><div><b class="s-red">١</b><small>' + t.sjLate + '</small></div></div>' + sRow('٣', t.sjR2, t.sjLate, '#C0392B') + sRow('٥', t.sjR1, '٢', '#2F7DD1') + sRow('٩', t.sjR3, '٦٠', '#B7791F') + sRow('١٤', t.sjR4, '١١', '#2F8F6B'));
+
   window.renderMocks = (t) => {
     document.getElementById('vdphones').innerHTML = [vhome(t), vq(t), vdls(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
     document.getElementById('sjphones').innerHTML = [shome(t), stl(t), smoney(t), sgym(t), slock(t)].map((p) => '<div class="ph">' + p + '</div>').join('');
-    const ph3 = (a) => a.map((p) => '<div class="ph">' + p + '</div>').join('');
-    document.getElementById('hs1').innerHTML = ph3([vhome(t), vq(t), vdls(t)]);
-    document.getElementById('hs2').innerHTML = ph3([shome(t), stl(t), smoney(t)]);
+    document.getElementById('hs1').innerHTML = '<div class="win">' + vwin(t) + '</div><div class="hphone2">' + vq(t) + '</div><div class="hphone">' + vhome(t) + '</div>';
+    document.getElementById('hs2').innerHTML = '<div class="win">' + swin(t) + '</div><div class="hphone2">' + smoney(t) + '</div><div class="hphone">' + shome(t) + '</div>';
+    document.getElementById('hphone2').innerHTML = sched(t);
     document.getElementById('win').innerHTML = win(t);
     document.getElementById('hphone').innerHTML = apps(t);
     document.getElementById('phones').innerHTML = [apps(t), sched(t), usage(t)].map((p) => `<div class="ph">${p}</div>`).join('');
